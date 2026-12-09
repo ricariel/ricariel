@@ -17,7 +17,7 @@ exclude: |
 # pre-commit. Ohne diese Zeile muesste der Typ bei jedem `pre-commit install`
 # von Hand mitgegeben werden. In der CI aendert sie nichts: `pre-commit run`
 # ohne --hook-stage laeuft nur ueber die Stage pre-commit.
-default_install_hook_types: [pre-commit, prepare-commit-msg]
+default_install_hook_types: [pre-commit, prepare-commit-msg, pre-push]
 
 # Ein Hook ohne eigene stages laeuft in JEDER installierten Stage — mit
 # pre-commit, prepare-commit-msg und commit-msg also dreimal pro Commit.
@@ -85,9 +85,16 @@ repos:
   # einem Durchgang; fuer U+2013 gibt es bewusst keinen Fixer, denn die
   # richtige Wahl haengt vom Satz ab.
   - repo: https://git.zyria.de/pyrox/pre-commit-hooks
-    rev: v1.2.0
+    rev: v1.3.0
     hooks:
       - id: fix-nbsp
       - id: forbid-en-dash
       - id: generate-commit-msg
       - id: no-infra-leaks
+      # Findet Kundenbegriffe in jeder Textdatei, beim Commit und beim Push.
+      # Argumente braucht er nicht: Die Liste steht in
+      # .git/info/forbidden-terms und damit im Checkout, nicht im Repository.
+      # Eine Wortliste an dieser Stelle wäre selbst der Leak, denn dieses
+      # Repository ist öffentlich. Ohne die Datei meldet der Hook nichts und
+      # endet grün, in der CI also immer.
+      - id: forbid-terms
