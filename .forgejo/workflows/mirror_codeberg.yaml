@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Mirror
-        uses: https://git.zyria.de/pyrox/actions/mirror@v1
+        uses: https://git.zyria.de/pyrox/actions/mirror@v2
         with:
           target_repo_url: 'git@codeberg.org:ricariel/${{ github.event.repository.name }}.git'
           ssh_private_key: ${{ secrets.ZYRIA_CODEBERG_SSH }}
