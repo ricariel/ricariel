@@ -35,4 +35,4 @@ jobs:
   call-reusable:
     runs-on: ubuntu-latest
     steps:
-      - uses: https://git.zyria.de/pyrox/actions/pre-commit@v1
+      - uses: https://git.zyria.de/pyrox/actions/pre-commit@v2
