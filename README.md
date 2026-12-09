@@ -15,7 +15,7 @@ here.
 ## Where the code lives
 
 - Personal: [git.zyria.de](https://git.zyria.de/pyrox)
-- Work: [git.casa-due-pur.de](https://git.casa-due-pur.de/)
+- Work: [git.casa-due-pur.de](https://git.casa-due-pur.de/) <!-- infra-leak-ok: the work forge belongs on this page -->
 - Mirrors: [Codeberg](https://codeberg.org/ricariel) ·
   [GitHub](https://github.com/ricariel)
 
